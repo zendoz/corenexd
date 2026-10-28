@@ -9,11 +9,12 @@ install -m 644 -o root -g root "$SRC/local/60-corenexd.rules" /etc/udev/rules.d/
 udevadm control --reload
 udevadm trigger --subsystem-match=hidraw --action=change
 install -m 644 -o root -g root "$SRC/local/corenexd.service" /etc/systemd/system/corenexd.service
+install -m 644 -o root -g root "$SRC/local/corenexd.path" /etc/systemd/system/corenexd.path
 T=$(mktemp)
 echo "tsatzone ALL=(root) NOPASSWD: /usr/bin/nvidia-smi -i $UUID -pl 150" >"$T"
 visudo -cf "$T" && install -m 440 -o root -g root "$T" /etc/sudoers.d/gpu-watchdog
 rm -f "$T"
 systemctl daemon-reload
-systemctl enable --now corenexd
+systemctl enable --now corenexd.path
 sleep 3
 systemctl --no-pager --lines=5 status corenexd

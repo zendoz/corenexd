@@ -44,5 +44,6 @@ DeviceAllow=/dev/nvidia0 rw
 DeviceAllow=/dev/nvidia1 rw
 DeviceAllow=char-nvidia-caps r
 
-[Install]
-WantedBy=multi-user.target
+# No [Install]: started by corenexd.path once /dev/nvidia1 exists. DeviceAllow=
+# paths are stat'ed when the unit starts — before the NVIDIA module loads they
+# are silently dropped and nvidia-smi is denied for the life of the process.

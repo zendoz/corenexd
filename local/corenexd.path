@@ -1,0 +1,9 @@
+[Unit]
+Description=Start corenexd once the NVIDIA device nodes exist
+
+[Path]
+PathExists=/dev/nvidia1
+Unit=corenexd.service
+
+[Install]
+WantedBy=multi-user.target
