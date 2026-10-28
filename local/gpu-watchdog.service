@@ -1,0 +1,11 @@
+[Unit]
+Description=V100 SXM2 temperature watchdog (Telegram + power-limit cut)
+
+[Service]
+ExecStart=%h/projects/corenexd/local/gpu-watchdog.sh
+Restart=always
+RestartSec=10
+# no NoNewPrivileges: the crit path needs `sudo -n nvidia-smi -pl 150`
+
+[Install]
+WantedBy=default.target
