@@ -1,0 +1,4 @@
+# Cooler Master Core Nex Digital pump LCD — black (0232) + white (0234) only.
+# Group-based (not uaccess) so the system service can open it without root.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0232", GROUP="corenexd", MODE="0660"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2516", ATTRS{idProduct}=="0234", GROUP="corenexd", MODE="0660"

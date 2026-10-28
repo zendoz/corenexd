@@ -1,0 +1,46 @@
+[Unit]
+Description=Core Nex Digital pump LCD — V100 SXM2 temperature
+After=nvidia-persistenced.service systemd-udev-settle.service
+
+[Service]
+ExecStart=/usr/local/bin/corenexd --temp-mode gpu --gpu 1 --ring gpu --alert-temp 78
+Environment=PATH=/usr/bin:/bin
+Restart=on-failure
+RestartSec=5
+
+DynamicUser=yes
+SupplementaryGroups=corenexd
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+
+# Only the pump LCD and the NVIDIA nodes nvidia-smi needs.
+DevicePolicy=closed
+DeviceAllow=char-hidraw rw
+DeviceAllow=/dev/nvidiactl rw
+DeviceAllow=/dev/nvidia0 rw
+DeviceAllow=/dev/nvidia1 rw
+DeviceAllow=char-nvidia-caps r
+
+[Install]
+WantedBy=multi-user.target
