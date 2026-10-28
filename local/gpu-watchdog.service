@@ -1,5 +1,5 @@
 [Unit]
-Description=V100 SXM2 temperature watchdog (Telegram + power-limit cut)
+Description=V100 watchdog ทั้ง 2 การ์ด (Telegram · SXM2 ตัด power limit · PCIe เตือนอย่างเดียว)
 
 [Service]
 ExecStart=%h/tools/gpu-watchdog.sh
