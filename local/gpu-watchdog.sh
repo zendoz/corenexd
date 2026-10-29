@@ -8,7 +8,7 @@ set -uo pipefail
 # ชื่อ|UUID|warn GPU|warn HBM|crit GPU|crit HBM|power limit ตอน crit (ว่าง = ไม่มี crit ไม่ตัด)
 CARDS=(
   "SXM2|GPU-b66f20c2-6cdd-9930-43c6-9706706be2e1|78|80|84|84|150"   # Max Op 83 · Slowdown 87 · HBM Max 85 · min PL 150
-  "PCIe|GPU-705d91a6-2e21-0701-0e73-e8ed735a3877|80|86|||"
+  "PCIe|GPU-705d91a6-2e21-0701-0e73-e8ed735a3877|80|80|||"
 )
 INTERVAL=10
 TG="${TG:-$HOME/tools/tg_send.sh}"
