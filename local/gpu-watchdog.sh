@@ -2,7 +2,7 @@
 # gpu-watchdog.sh — เฝ้า V100 ทั้ง 2 การ์ด · รันเป็น user service
 # อ่าน nvidia-smi ด้วย UUID (index เปลี่ยนได้ถ้าย้ายช่อง) · แจ้ง Telegram เฉพาะตอนสถานะเปลี่ยน
 # SXM2 (ปั๊มต่อ 12V ตรง ไม่มี RPM ให้เช็ก): ร้อนเกินขั้น crit → ลด power limit ผ่าน sudoers rule เฉพาะคำสั่งนี้ (ไม่คืนค่าเอง)
-# PCIe: เตือนอย่างเดียว (HBM 84-86°C ตอนโหลดหนักเป็นปกติของการ์ดนี้ · power limit 200W ตั้งโดย nvidia-v100-powerlimit)
+# PCIe: เตือนอย่างเดียว (burn test 2026-10-29 ที่ 250W: GPU 66°C · HBM 65°C นิ่ง · power limit 250W ตั้งโดย nvidia-v100-powerlimit)
 set -uo pipefail
 
 # ชื่อ|UUID|warn GPU|warn HBM|crit GPU|crit HBM|power limit ตอน crit (ว่าง = ไม่มี crit ไม่ตัด)
