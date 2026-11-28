@@ -84,7 +84,7 @@ check_temp() {
           notify "🔥 $name GPU=${t}°C HBM=${m}°C ${p}W — ${act} · เช็กปั๊ม/น้ำ" ;;
     warn) notify "⚠️ $name GPU=${t}°C HBM=${m}°C ${p}W" ;;
     ok)   if [[ -n "$pl" ]]; then
-            notify "✅ $name กลับปกติ GPU=${t}°C HBM=${m}°C (power limit ไม่คืนเอง: sudo nvidia-smi -i $uuid -pl 200)"
+            notify "✅ $name กลับปกติ GPU=${t}°C HBM=${m}°C (power limit ไม่คืนเอง: sudo systemctl restart nvidia-v100-sxm2-powerlimit → 250W)"
           else
             notify "✅ $name กลับปกติ GPU=${t}°C HBM=${m}°C"
           fi ;;
